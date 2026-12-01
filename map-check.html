@@ -124,6 +124,12 @@ map.addControl(
     new maplibregl.NavigationControl()
 );
 
+map.on("rotate",()=>{
+    if(marker){
+        marker.setRotation(-map.getBearing());
+    }
+});
+
 async function checkPermission(){
 
     if(!navigator.permissions){
@@ -221,7 +227,8 @@ function onSuccess(position){
             new maplibregl.Marker({
                 element:markerElement,
                 anchor:"center",
-                rotationAlignment:"map"
+                rotation:-map.getBearing(),
+                rotationAlignment:"viewport"
             })
             .setLngLat([lng,lat])
             .addTo(map);
